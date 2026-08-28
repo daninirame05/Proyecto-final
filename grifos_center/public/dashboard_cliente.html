@@ -1,0 +1,55 @@
+<title>Grifos Center - Mi cuenta</title>
+<link rel="stylesheet" href="/css/styles.css">
+
+<div class="navbar">
+  <div class="marca"><span class="icono">🚿</span> Grifos Center</div>
+  <nav>
+    <a href="/dashboard_cliente.html">Inicio</a>
+    <a href="/catalogo.html">Catalogo</a>
+    <a href="/carrito.html" class="carrito-link">Carrito<span class="carrito-badge oculto" id="carrito-badge">0</span></a>
+    <a href="/perfil.html">Mi perfil</a>
+    <a href="#" data-logout>Cerrar sesion</a>
+  </nav>
+</div>
+
+<div class="contenido">
+  <div class="contenido-header">
+    <div>
+      <h2>Hola, <span data-usuario-nombre>...</span> 👋</h2>
+      <p style="color:var(--gris-500); margin:0;">Bienvenido a tu panel de cliente de Grifos Center.</p>
+    </div>
+    <a href="/catalogo.html" class="btn btn-primary">Ir al catalogo</a>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="etiqueta">Pedidos realizados</div>
+      <div class="valor" id="stat-pedidos">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="etiqueta">Total gastado</div>
+      <div class="valor" id="stat-total">$0</div>
+    </div>
+    <div class="stat-card">
+      <div class="etiqueta">Ultimo estado</div>
+      <div class="valor" id="stat-estado" style="font-size:1.1rem;">-</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Mis pedidos recientes</h3>
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Fecha</th><th>Total</th><th>Estado</th></tr>
+        </thead>
+        <tbody id="tabla-pedidos">
+          <tr><td colspan="4" class="vacio">Cargando pedidos...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/dashboard_cliente.js"></script>

@@ -1,0 +1,63 @@
+<title>Grifos Center - Ordenes de compra</title>
+<link rel="stylesheet" href="/css/styles.css">
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="marca">🚿 Grifos Center</div>
+    <nav>
+      <a href="/dashboard_vendedor.html">Inicio</a>
+      <a href="/inventario.html">Inventario</a>
+      <a href="/ordenes_compra.html" class="activo">Ordenes de compra</a>
+      <a href="/pedidos_online.html">Pedidos en linea<span class="notif-badge oculto" id="notif-badge-sidebar">0</span></a>
+      <a href="/reportes.html">Reportes</a>
+      <a href="/perfil.html">Mi perfil</a>
+    </nav>
+    <div class="usuario-box">
+      <div class="nombre" data-usuario-nombre>...</div>
+      <div class="rol" data-usuario-rol>...</div>
+      <button class="btn btn-secondary btn-sm btn-block" data-logout>Cerrar sesion</button>
+    </div>
+  </aside>
+
+  <main class="contenido">
+    <div class="contenido-header">
+      <h2>Ordenes de compra a proveedores</h2>
+      <button class="btn btn-primary" id="btn-nueva-orden">+ Nueva orden</button>
+    </div>
+
+    <div class="panel">
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Proveedor</th><th>Total</th><th>Estado</th><th>Fecha</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tabla-ordenes">
+            <tr><td colspan="6" class="vacio">Cargando ordenes...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay oculto" id="modal-orden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Nueva orden de compra</h3>
+      <button type="button" id="modal-orden-cerrar">&times;</button>
+    </div>
+    <form id="form-orden">
+      <div class="campo">
+        <label for="orden-proveedor">Proveedor</label>
+        <input type="text" id="orden-proveedor" required>
+      </div>
+      <div id="items-orden"></div>
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-agregar-item" style="margin-bottom:1rem;">+ Agregar producto</button>
+      <div style="text-align:right; font-weight:700; margin-bottom:1rem;">Total: <span id="orden-total">$0</span></div>
+      <button type="submit" class="btn btn-success btn-block">Crear orden</button>
+    </form>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/ordenes.js"></script>

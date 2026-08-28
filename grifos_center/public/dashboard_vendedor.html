@@ -1,0 +1,65 @@
+<title>Grifos Center - Panel de vendedor</title>
+<link rel="stylesheet" href="/css/styles.css">
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="marca">🚿 Grifos Center</div>
+    <nav>
+      <a href="/dashboard_vendedor.html" class="activo">Inicio</a>
+      <a href="/inventario.html">Inventario</a>
+      <a href="/ordenes_compra.html">Ordenes de compra</a>
+      <a href="/pedidos_online.html">Pedidos en linea<span class="notif-badge oculto" id="notif-badge-sidebar">0</span></a>
+      <a href="/reportes.html">Reportes</a>
+      <a href="/perfil.html">Mi perfil</a>
+    </nav>
+    <div class="usuario-box">
+      <div class="nombre" data-usuario-nombre>...</div>
+      <div class="rol" data-usuario-rol>...</div>
+      <button class="btn btn-secondary btn-sm btn-block" data-logout>Cerrar sesion</button>
+    </div>
+  </aside>
+
+  <main class="contenido">
+    <div class="contenido-header">
+      <h2>Panel de control</h2>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="etiqueta">Ingresos totales</div>
+        <div class="valor" id="stat-ingresos">$0</div>
+      </div>
+      <div class="stat-card">
+        <div class="etiqueta">Pedidos totales</div>
+        <div class="valor" id="stat-pedidos">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="etiqueta">Pedidos pendientes</div>
+        <div class="valor" id="stat-pendientes">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="etiqueta">Productos activos</div>
+        <div class="valor" id="stat-productos">0</div>
+      </div>
+      <div class="stat-card alerta">
+        <div class="etiqueta">Stock bajo</div>
+        <div class="valor" id="stat-stock-bajo">0</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Productos con stock bajo</h3>
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Producto</th><th>Categoria</th><th>Cantidad</th><th>Minimo</th></tr></thead>
+          <tbody id="tabla-stock-bajo">
+            <tr><td colspan="4" class="vacio">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/dashboard_vendedor.js"></script>

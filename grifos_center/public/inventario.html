@@ -1,0 +1,111 @@
+<title>Grifos Center - Inventario</title>
+<link rel="stylesheet" href="/css/styles.css">
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="marca">🚿 Grifos Center</div>
+    <nav>
+      <a href="/dashboard_vendedor.html">Inicio</a>
+      <a href="/inventario.html" class="activo">Inventario</a>
+      <a href="/ordenes_compra.html">Ordenes de compra</a>
+      <a href="/pedidos_online.html">Pedidos en linea<span class="notif-badge oculto" id="notif-badge-sidebar">0</span></a>
+      <a href="/reportes.html">Reportes</a>
+      <a href="/perfil.html">Mi perfil</a>
+    </nav>
+    <div class="usuario-box">
+      <div class="nombre" data-usuario-nombre>...</div>
+      <div class="rol" data-usuario-rol>...</div>
+      <button class="btn btn-secondary btn-sm btn-block" data-logout>Cerrar sesion</button>
+    </div>
+  </aside>
+
+  <main class="contenido">
+    <div class="contenido-header">
+      <h2>Inventario y bodega</h2>
+      <button class="btn btn-primary" id="btn-nuevo-producto">+ Nuevo producto</button>
+    </div>
+
+    <div class="panel">
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr><th>Producto</th><th>Categoria</th><th>Precio</th><th>Cantidad</th><th>Minimo</th><th>Ubicacion</th><th>Estado</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tabla-inventario">
+            <tr><td colspan="8" class="vacio">Cargando inventario...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay oculto" id="modal-inventario">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-titulo">Ajustar inventario</h3>
+      <button type="button" id="modal-cerrar">&times;</button>
+    </div>
+    <form id="form-inventario">
+      <input type="hidden" id="inv-producto-id">
+      <div class="campo">
+        <label for="inv-cantidad">Cantidad en bodega</label>
+        <input type="number" id="inv-cantidad" min="0" required>
+      </div>
+      <div class="fila-campos">
+        <div class="campo">
+          <label for="inv-minimo">Stock minimo</label>
+          <input type="number" id="inv-minimo" min="0" required>
+        </div>
+        <div class="campo">
+          <label for="inv-ubicacion">Ubicacion</label>
+          <input type="text" id="inv-ubicacion">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Guardar</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay oculto" id="modal-producto">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Nuevo producto</h3>
+      <button type="button" id="modal-producto-cerrar">&times;</button>
+    </div>
+    <form id="form-producto">
+      <div class="campo">
+        <label for="prod-nombre">Nombre</label>
+        <input type="text" id="prod-nombre" required>
+      </div>
+      <div class="campo">
+        <label for="prod-descripcion">Descripcion</label>
+        <textarea id="prod-descripcion" rows="2"></textarea>
+      </div>
+      <div class="fila-campos">
+        <div class="campo">
+          <label for="prod-categoria">Categoria</label>
+          <input type="text" id="prod-categoria" list="lista-categorias" required>
+          <datalist id="lista-categorias">
+            <option value="Grifos"></option>
+            <option value="Duchas"></option>
+            <option value="Fontaneria"></option>
+            <option value="Sanitarios"></option>
+          </datalist>
+        </div>
+        <div class="campo">
+          <label for="prod-precio">Precio</label>
+          <input type="number" id="prod-precio" min="0" step="100" required>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="prod-stock">Stock inicial</label>
+        <input type="number" id="prod-stock" min="0" value="0" required>
+      </div>
+      <button type="submit" class="btn btn-success btn-block">Crear producto</button>
+    </form>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/inventario.js"></script>

@@ -1,0 +1,67 @@
+<title>Grifos Center - Iniciar sesion</title>
+<link rel="stylesheet" href="/css/styles.css">
+
+<div class="pagina-auth">
+  <div class="tarjeta-auth">
+    <div class="logo">
+      <div class="icono">🚿</div>
+      <h1>Grifos Center</h1>
+      <p>Grifos, duchas y fontaneria</p>
+    </div>
+
+    <div class="tabs-auth">
+      <button type="button" id="tab-login" class="activo">Iniciar sesion</button>
+      <button type="button" id="tab-registro">Crear cuenta</button>
+    </div>
+
+    <div id="alerta" class="alerta-inline alerta-error oculto"></div>
+
+    <form id="form-login">
+      <div class="campo">
+        <label for="login-email">Correo electronico</label>
+        <input type="email" id="login-email" required autocomplete="username">
+      </div>
+      <div class="campo">
+        <label for="login-password">Contrasena</label>
+        <input type="password" id="login-password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+    </form>
+
+    <form id="form-registro" class="oculto">
+      <div class="campo">
+        <label for="reg-nombre">Nombre completo</label>
+        <input type="text" id="reg-nombre" required>
+      </div>
+      <div class="campo">
+        <label for="reg-email">Correo electronico</label>
+        <input type="email" id="reg-email" required autocomplete="username">
+      </div>
+      <div class="fila-campos">
+        <div class="campo">
+          <label for="reg-telefono">Telefono</label>
+          <input type="tel" id="reg-telefono">
+        </div>
+        <div class="campo">
+          <label for="reg-password">Contrasena</label>
+          <input type="password" id="reg-password" required minlength="6" autocomplete="new-password">
+        </div>
+      </div>
+      <div class="campo">
+        <label for="reg-direccion">Direccion de envio</label>
+        <input type="text" id="reg-direccion">
+      </div>
+      <button type="submit" class="btn btn-success btn-block">Crear cuenta de cliente</button>
+    </form>
+
+    <div class="credenciales-demo">
+      <strong>Usuarios de prueba:</strong><br>
+      Admin: admin@grifos.com / Admin123<br>
+      Vendedor: vendedor@grifos.com / Vendedor123<br>
+      Cliente: cliente@grifos.com / Cliente123
+    </div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/auth.js"></script>

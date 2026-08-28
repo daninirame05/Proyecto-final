@@ -1,0 +1,65 @@
+<title>Grifos Center - Reportes</title>
+<link rel="stylesheet" href="/css/styles.css">
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="marca">🚿 Grifos Center</div>
+    <nav>
+      <a href="/dashboard_vendedor.html">Inicio</a>
+      <a href="/inventario.html">Inventario</a>
+      <a href="/ordenes_compra.html">Ordenes de compra</a>
+      <a href="/pedidos_online.html">Pedidos en linea<span class="notif-badge oculto" id="notif-badge-sidebar">0</span></a>
+      <a href="/reportes.html" class="activo">Reportes</a>
+      <a href="/perfil.html">Mi perfil</a>
+    </nav>
+    <div class="usuario-box">
+      <div class="nombre" data-usuario-nombre>...</div>
+      <div class="rol" data-usuario-rol>...</div>
+      <button class="btn btn-secondary btn-sm btn-block" data-logout>Cerrar sesion</button>
+    </div>
+  </aside>
+
+  <main class="contenido">
+    <div class="contenido-header">
+      <h2>Reportes y estadisticas</h2>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="etiqueta">Ingresos totales</div>
+        <div class="valor" id="rep-ingresos">$0</div>
+      </div>
+      <div class="stat-card">
+        <div class="etiqueta">Pedidos totales</div>
+        <div class="valor" id="rep-pedidos">0</div>
+      </div>
+      <div class="stat-card alerta">
+        <div class="etiqueta">Productos con stock bajo</div>
+        <div class="valor" id="rep-stock-bajo">0</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Ventas por dia</h3>
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Fecha</th><th>Pedidos</th><th>Ingresos</th></tr></thead>
+          <tbody id="tabla-ventas"><tr><td colspan="3" class="vacio">Cargando...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Productos mas vendidos</h3>
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Producto</th><th>Categoria</th><th>Unidades vendidas</th><th>Ingresos</th></tr></thead>
+          <tbody id="tabla-mas-vendidos"><tr><td colspan="4" class="vacio">Cargando...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/reportes.js"></script>

@@ -1,0 +1,53 @@
+<title>Grifos Center - Carrito</title>
+<link rel="stylesheet" href="/css/styles.css">
+
+<div class="navbar">
+  <div class="marca"><span class="icono">🚿</span> Grifos Center</div>
+  <nav>
+    <a href="/dashboard_cliente.html">Inicio</a>
+    <a href="/catalogo.html">Catalogo</a>
+    <a href="/carrito.html" class="carrito-link activo">Carrito<span class="carrito-badge oculto" id="carrito-badge">0</span></a>
+    <a href="/perfil.html">Mi perfil</a>
+    <a href="#" data-logout>Cerrar sesion</a>
+  </nav>
+</div>
+
+<div class="contenido">
+  <div class="contenido-header">
+    <h2>Mi carrito de compras</h2>
+  </div>
+
+  <div style="display:flex; gap:1.5rem; align-items:flex-start; flex-wrap:wrap;">
+    <div class="panel" style="flex: 2; min-width: 320px;" id="lista-carrito">
+      <div class="vacio">Cargando carrito...</div>
+    </div>
+
+    <div class="resumen-carrito" style="flex: 1; min-width: 280px;">
+      <h3>Resumen</h3>
+      <div class="campo">
+        <label for="codigo-descuento">Codigo de descuento</label>
+        <input type="text" id="codigo-descuento" placeholder="Ej: BIENVENIDA10">
+      </div>
+      <div class="campo">
+        <label for="direccion-envio">Direccion de envio</label>
+        <input type="text" id="direccion-envio" placeholder="Direccion de entrega">
+      </div>
+      <div class="campo">
+        <label for="notas-pedido">Notas (opcional)</label>
+        <textarea id="notas-pedido" rows="2" placeholder="Instrucciones de entrega..."></textarea>
+      </div>
+      <div class="linea">
+        <span>Subtotal</span>
+        <span id="resumen-subtotal">$0</span>
+      </div>
+      <div class="linea total">
+        <span>Total</span>
+        <span id="resumen-total">$0</span>
+      </div>
+      <button class="btn btn-success btn-block" id="btn-finalizar" style="margin-top:1rem;">Finalizar compra</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/carrito.js"></script>

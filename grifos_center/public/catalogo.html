@@ -1,0 +1,39 @@
+<title>Grifos Center - Catalogo</title>
+<link rel="stylesheet" href="/css/styles.css">
+
+<div class="navbar">
+  <div class="marca"><span class="icono">🚿</span> Grifos Center</div>
+  <nav>
+    <a href="/dashboard_cliente.html">Inicio</a>
+    <a href="/catalogo.html">Catalogo</a>
+    <a href="/carrito.html" class="carrito-link">Carrito<span class="carrito-badge oculto" id="carrito-badge">0</span></a>
+    <a href="/perfil.html">Mi perfil</a>
+    <a href="#" data-logout>Cerrar sesion</a>
+  </nav>
+</div>
+
+<div class="contenido">
+  <div class="contenido-header">
+    <h2>Catalogo de productos</h2>
+  </div>
+
+  <div class="filtros-catalogo">
+    <div class="campo">
+      <label for="filtro-categoria">Categoria</label>
+      <select id="filtro-categoria">
+        <option value="">Todas las categorias</option>
+      </select>
+    </div>
+    <div class="campo" style="flex:2;">
+      <label for="filtro-buscar">Buscar</label>
+      <input type="text" id="filtro-buscar" placeholder="Buscar producto...">
+    </div>
+  </div>
+
+  <div class="grid-productos" id="grid-productos">
+    <div class="vacio">Cargando productos...</div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/catalogo.js"></script>
